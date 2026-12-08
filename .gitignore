@@ -1,0 +1,20 @@
+# ── Secrets: never commit real environment files ──────────────────────────
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
+
+# ── OS / editor noise ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
+*.swp
+*.log
+
+# Each sub-project keeps its own tool-specific rules
+# (see frontend/.gitignore, and backend/.gitignore when it is added).
