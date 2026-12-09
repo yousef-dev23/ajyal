@@ -12,7 +12,37 @@ extension StringX on String {
 
   bool get isValidEmail => _email.hasMatch(trim());
 
-  bool get isValidPhone => _phone.hasMatch(replaceAll(RegExp(r'[\s-]'), ''));
+  bool get isValidPhone =>
+      _phone.hasMatch(normalizeDigits.replaceAll(RegExp(r'[\s-]'), ''));
+
+  /// Converts Arabic-Indic (٠-٩) and Eastern Arabic-Indic (۰-۹) digits and
+  /// the Arabic decimal separator (٫) to ASCII, so numbers typed on an
+  /// Arabic keyboard parse correctly.
+  String get normalizeDigits {
+    final out = StringBuffer();
+    for (final rune in runes) {
+      if (rune >= 0x0660 && rune <= 0x0669) {
+        out.writeCharCode(0x30 + rune - 0x0660);
+      } else if (rune >= 0x06F0 && rune <= 0x06F9) {
+        out.writeCharCode(0x30 + rune - 0x06F0);
+      } else if (rune == 0x066B) {
+        out.write('.');
+      } else if (rune == 0x066C) {
+        // Arabic thousands separator: dropped.
+      } else {
+        out.writeCharCode(rune);
+      }
+    }
+    return out.toString();
+  }
+
+  /// Parses an integer typed in any digit system; ignores `,` separators.
+  int? get toIntOrNull =>
+      int.tryParse(normalizeDigits.replaceAll(',', '').trim());
+
+  /// Parses a decimal typed in any digit system; ignores `,` separators.
+  double? get toDoubleOrNull =>
+      double.tryParse(normalizeDigits.replaceAll(',', '').trim());
 
   bool get isBlank => trim().isEmpty;
 

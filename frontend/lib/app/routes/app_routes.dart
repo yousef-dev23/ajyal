@@ -13,6 +13,13 @@ abstract final class Routes {
   static const initiativeDetails = '/initiatives/details';
   static const initiativeForm = '/initiatives/form';
 
+  /// Ids travel in the query string (`?id=`) rather than as navigation
+  /// arguments, so a refreshed or shared web URL reopens the same record.
+  static String initiativeDetailsFor(String id) =>
+      '$initiativeDetails?id=${Uri.encodeQueryComponent(id)}';
+  static String initiativeEditFor(String id) =>
+      '$initiativeForm?id=${Uri.encodeQueryComponent(id)}';
+
   // Volunteers
   static const volunteers = '/volunteers';
   static const volunteerDetails = '/volunteers/details';

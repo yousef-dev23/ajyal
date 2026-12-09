@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../extensions/number_ext.dart';
 import '../extensions/string_ext.dart';
 
 /// Form validators. Each returns a translated message, or null when valid.
@@ -40,17 +41,32 @@ abstract final class Validators {
   }) =>
       (value) => value == other() ? null : messageKey.tr;
 
+  static String? Function(String?) maxLength(int max) =>
+      (value) => (value != null && value.trim().length > max)
+      ? 'validation_max_length'.trParams({'max': '$max'})
+      : null;
+
+  /// Whole number > 0. Accepts Arabic-Indic digits.
   static String? positiveInt(String? value) {
     if (value == null || value.isBlank) return null;
-    final n = int.tryParse(value.trim());
+    final n = value.toIntOrNull;
     return (n == null || n <= 0) ? 'validation_positive_number'.tr : null;
   }
 
+  /// Number ≥ 0 (decimals allowed). Accepts Arabic-Indic digits.
   static String? nonNegativeNumber(String? value) {
     if (value == null || value.isBlank) return null;
-    final n = double.tryParse(value.trim());
+    final n = value.toDoubleOrNull;
     return (n == null || n < 0) ? 'validation_non_negative_number'.tr : null;
   }
+
+  /// Upper bound for numeric fields; ignores values that do not parse
+  /// (combine with [positiveInt] / [nonNegativeNumber]).
+  static String? Function(String?) maxNumber(num max) => (value) {
+    final n = value?.toDoubleOrNull;
+    if (n == null || n <= max) return null;
+    return 'validation_max_number'.trParams({'max': max.formatCount()});
+  };
 
   /// Runs validators in order and returns the first error.
   static String? Function(String?) compose(
