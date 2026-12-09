@@ -19,6 +19,7 @@ class AppDropdown<T> extends StatelessWidget {
     this.icon,
     this.validator,
     this.hint,
+    this.helper,
     this.enabled = true,
   });
 
@@ -29,6 +30,7 @@ class AppDropdown<T> extends StatelessWidget {
   final IconData? icon;
   final String? Function(T?)? validator;
   final String? hint;
+  final String? helper;
   final bool enabled;
 
   @override
@@ -44,6 +46,8 @@ class AppDropdown<T> extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
+        helperText: helper,
+        helperMaxLines: 2,
         prefixIcon: icon != null ? Icon(icon) : null,
       ),
       items: [

@@ -6,6 +6,10 @@ import '../../features/auth/bindings/auth_binding.dart';
 import '../../features/auth/views/login_view.dart';
 import '../../features/auth/views/register_view.dart';
 import '../../features/auth/views/splash_view.dart';
+import '../../features/initiatives/bindings/initiatives_bindings.dart';
+import '../../features/initiatives/views/initiative_details_view.dart';
+import '../../features/initiatives/views/initiative_form_view.dart';
+import '../../features/initiatives/views/initiatives_list_view.dart';
 import '../../features/settings/views/settings_view.dart';
 import '../../shared/widgets/module_pending_view.dart';
 import '../../shared/widgets/not_found_view.dart';
@@ -76,24 +80,23 @@ abstract final class AppPages {
     ),
 
     // ── Initiatives ──────────────────────────────────────────────────────
-    _pending(
-      Routes.initiatives,
-      titleKey: 'initiatives',
-      icon: Icons.volunteer_activism_rounded,
-      phaseKey: 'phase_week2',
+    GetPage(
+      name: Routes.initiatives,
+      page: () => const InitiativesListView(),
+      binding: InitiativesListBinding(),
+      middlewares: _guard(),
     ),
-    _pending(
-      Routes.initiativeDetails,
-      titleKey: 'initiative_details',
-      icon: Icons.volunteer_activism_rounded,
-      phaseKey: 'phase_week2',
+    GetPage(
+      name: Routes.initiativeDetails,
+      page: () => const InitiativeDetailsView(),
+      binding: InitiativeDetailsBinding(),
+      middlewares: _guard(),
     ),
-    _pending(
-      Routes.initiativeForm,
-      titleKey: 'initiative_form',
-      icon: Icons.edit_note_rounded,
-      phaseKey: 'phase_week2',
-      roles: _staff,
+    GetPage(
+      name: Routes.initiativeForm,
+      page: () => const InitiativeFormView(),
+      binding: InitiativeFormBinding(),
+      middlewares: _guard(_staff),
     ),
 
     // ── Volunteers ───────────────────────────────────────────────────────

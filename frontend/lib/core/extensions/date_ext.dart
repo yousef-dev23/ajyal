@@ -22,5 +22,10 @@ extension DateX on DateTime {
 }
 
 /// Parses API timestamps safely; returns null for missing or bad values.
+///
+/// Values are converted to local time so they display (and round-trip
+/// through [DateX.toApi]) on the same calendar day the user picked:
+/// a start date of 1 Jan chosen in Gaza (UTC+2) is sent as
+/// `…12-31T22:00:00Z` and must come back as 1 Jan, not 31 Dec.
 DateTime? parseApiDate(Object? value) =>
-    value == null ? null : DateTime.tryParse(value.toString());
+    value == null ? null : DateTime.tryParse(value.toString())?.toLocal();
